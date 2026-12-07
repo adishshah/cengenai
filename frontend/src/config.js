@@ -1,12 +1,13 @@
-/* Central configuration — fill VERIFIED details before launch.
-   Values marked PLACEHOLDER are not real and must be replaced.
-   An empty string hides the matching button/section entirely. */
+/* Central configuration — verified business details.
+   An empty string hides the matching button/section entirely.
+   SITE_URL stays empty until cengenai.in is connected and verified;
+   canonical/og:url/sitemap stay unset until then. */
 export const CONFIG = {
-  SITE_URL: "",              // set via go-live script once the domain is live (https://cengenai.in)
-  BUSINESS_EMAIL: "connect@cengenai.in", // PLACEHOLDER — replace with the real inbox before launch
-  WHATSAPP_NUMBER: "919879000000",       // PLACEHOLDER — digits with country code
-  BOOKING_URL: "",           // e.g. https://cal.com/cengenai — empty hides the booking button
-  LINKEDIN_URL: "",          // empty hides the LinkedIn link
+  SITE_URL: "",                 // set once https://cengenai.in is live and verified
+  BUSINESS_EMAIL: "hello@cengenai.in",
+  WHATSAPP_NUMBER: "917041793183",
+  BOOKING_URL: "",              // empty hides the booking button
+  LINKEDIN_URL: "",             // empty hides the LinkedIn link — add only a verified company profile
   FOUNDER_NAME: "Adish Shah",
   FOUNDER_BIO:
     "Founder of Cengen AI. A tech enthusiast with a deep interest in making things more efficient — and in cutting the raw cost of the economy's total throughput, by an amount he believes could reach 20%. He leads every Cengen engagement hands-on, from the first process map to the live system.",
@@ -27,3 +28,11 @@ export const LINKS = {
 };
 
 export const CONTACT_AVAILABLE = Boolean(LINKS.email || LINKS.whatsapp || LINKS.booking);
+
+/* Enquiry form target — the Cloudflare Pages Function (production) or the
+   FastAPI mirror (preview) both serve POST /api/contact. */
+export const CONTACT_ENDPOINT = `${process.env.REACT_APP_BACKEND_URL || ""}/api/contact`;
+
+/* Optional Cloudflare Turnstile (set REACT_APP_TURNSTILE_SITE_KEY to enable).
+   Empty key = widget hidden; honeypot + server validation stay active. */
+export const TURNSTILE_SITE_KEY = process.env.REACT_APP_TURNSTILE_SITE_KEY || "";
