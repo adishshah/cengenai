@@ -9,8 +9,14 @@ export const CONFIG = {
   BOOKING_URL: "",              // empty hides the booking button
   LINKEDIN_URL: "",             // empty hides the LinkedIn link — add only a verified company profile
   FOUNDER_NAME: "Adish Shah",
+  FOUNDER_ROLE: "Founder, Cengen AI",
   FOUNDER_BIO:
-    "Founder of Cengen AI. A tech enthusiast with a deep interest in making things more efficient — and in cutting the raw cost of the economy's total throughput, by an amount he believes could reach 20%. He leads every Cengen engagement hands-on, from the first process map to the live system.",
+    "Adish is a technologist who cares about one thing above all: making businesses run more efficiently. He believes well-built systems can cut operating costs by as much as 20%, and he builds Cengen AI around that goal.",
+  FOUNDER_HIGHLIGHTS: [
+    { label: "Approach", value: "Leads every engagement personally" },
+    { label: "Scope", value: "From the first process map to the live system" },
+    { label: "Focus", value: "Efficiency and lower operating cost" },
+  ],
   LOCATION: "Surat, Gujarat, India",
 };
 

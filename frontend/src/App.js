@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import "@/App.css";
 import CinematicIntro from "@/components/CinematicIntro";
-import Navbar from "@/components/Navbar";
+import Navbar from "@/components/NavBar";
 import HeroSection from "@/components/HeroSection";
 import Marquee from "@/components/Marquee";
 import ProblemsSection from "@/components/ProblemsSection";
