@@ -125,7 +125,7 @@ def _email_body(d: ContactIn) -> tuple[str, str]:
 
 def _send_email(d: ContactIn) -> dict:
     api_key = os.environ.get("RESEND_API_KEY", "")
-    to = os.environ.get("CONTACT_TO_EMAIL", "hello@cengenai.in")
+    to = os.environ.get("CONTACT_TO_EMAIL", "hello@cengenai.com")
     from_addr = os.environ.get("CONTACT_FROM_EMAIL", "")
     if not api_key or not from_addr:
       logger.error("Contact form unavailable: email service is not configured.")
@@ -135,7 +135,7 @@ def _send_email(d: ContactIn) -> dict:
         detail={
             "message": (
                 "Our enquiry form is temporarily unavailable. "
-                "Please contact us directly at hello@cengenai.in "
+                "Please contact us directly at hello@cengenai.com "
                 "or through WhatsApp."
             )
         }

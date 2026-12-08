@@ -5,7 +5,7 @@
    Env vars (Cloudflare dashboard → Pages → Settings → Environment variables,
    and locally in frontend/.dev.vars — git-ignored):
      RESEND_API_KEY        required to send email
-     CONTACT_TO_EMAIL      hello@cengenai.in
+     CONTACT_TO_EMAIL      hello@cengenai.com
      CONTACT_FROM_EMAIL    a sender on a domain verified with Resend
      TURNSTILE_SECRET_KEY  optional — verification activates when set
 
@@ -133,7 +133,7 @@ export async function onRequestPost(context) {
     return json(400, { ok: false, detail: { message: "Spam check failed — please retry the verification box." } });
 
   const apiKey = env.RESEND_API_KEY;
-const to = env.CONTACT_TO_EMAIL || "hello@cengenai.in";
+const to = env.CONTACT_TO_EMAIL || "hello@cengenai.com";
 const from = env.CONTACT_FROM_EMAIL;
 
 if (!apiKey || !from) {
@@ -143,7 +143,7 @@ if (!apiKey || !from) {
     ok: false,
     detail: {
       message:
-        "Our enquiry form is temporarily unavailable. Please contact us directly at hello@cengenai.in or through WhatsApp."
+        "Our enquiry form is temporarily unavailable. Please contact us directly at hello@cengenai.com or through WhatsApp."
     }
   });
 }

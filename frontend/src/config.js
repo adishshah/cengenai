@@ -1,10 +1,10 @@
 /* Central configuration — verified business details.
    An empty string hides the matching button/section entirely.
-   SITE_URL stays empty until cengenai.in is connected and verified;
+   SITE_URL stays empty until cengenai.com is connected and verified;
    canonical/og:url/sitemap stay unset until then. */
 export const CONFIG = {
-  SITE_URL: "",                 // set once https://cengenai.in is live and verified
-  BUSINESS_EMAIL: "hello@cengenai.in",
+  SITE_URL: "",                 // set once https://cengenai.com is live and verified
+  BUSINESS_EMAIL: "hello@cengenai.com",
   WHATSAPP_NUMBER: "917041793183",
   BOOKING_URL: "",              // empty hides the booking button
   LINKEDIN_URL: "",             // empty hides the LinkedIn link — add only a verified company profile

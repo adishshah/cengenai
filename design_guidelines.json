@@ -1,6 +1,6 @@
 {
   "project_name": "CENGEN AI — Flagship AI Engineering & Intelligent Automation Platform",
-  "intended_domain": "cengenai.in",
+  "intended_domain": "cengenai.com",
   "location": "Surat, Gujarat, India",
   "app_type": "marketing_site",
   "target_quality": "Awwwards Site of the Day / Surpassing miraiminds.co in technical rigor, clarity, and cinematic engineering execution",
@@ -140,7 +140,7 @@
     },
     "contact_and_booking": {
       "component_path": "/app/frontend/src/components/ContactSection.js",
-      "description": "Direct engagement center with clearly marked placeholder details for launch: Email: connect@cengenai.in (placeholder), WhatsApp: +91 98790 00000 (placeholder), Booking Calendar trigger modal, and interactive project inquiry form with validation and instant feedback."
+      "description": "Direct engagement center with clearly marked placeholder details for launch: Email: connect@cengenai.com (placeholder), WhatsApp: +91 98790 00000 (placeholder), Booking Calendar trigger modal, and interactive project inquiry form with validation and instant feedback."
     },
     "footer_and_legal": {
       "component_path": "/app/frontend/src/components/Footer.js",

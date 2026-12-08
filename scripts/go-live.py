@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Run ONLY after the domain is registered and connected to Cloudflare Pages.
-Usage: python3 scripts/go-live.py https://cengenai.in   (run from the repo root)
+Usage: python3 scripts/go-live.py https://cengenai.com   (run from the repo root)
 Sets SITE_URL, canonical/Open Graph/Twitter URLs, sitemap.xml and robots.txt
 for the React build (edits frontend/public/, then rebuild)."""
 import re, sys, pathlib
@@ -10,7 +10,7 @@ pub = root / "frontend" / "public"
 
 url = (sys.argv[1] if len(sys.argv) > 1 else "").rstrip("/")
 if not re.fullmatch(r"https://[a-z0-9.-]+\.[a-z]{2,}", url):
-    sys.exit("Usage: python3 scripts/go-live.py https://cengenai.in")
+    sys.exit("Usage: python3 scripts/go-live.py https://cengenai.com")
 
 h = pub / "index.html"
 s = h.read_text(encoding="utf-8")

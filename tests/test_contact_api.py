@@ -74,7 +74,7 @@ def test_turnstile_not_configured_passes(monkeypatch):
 
 def test_resend_api_failure(monkeypatch):
     monkeypatch.setenv("RESEND_API_KEY", "re_invalid_key_for_test")
-    monkeypatch.setenv("CONTACT_FROM_EMAIL", "enquiries@cengenai.in")
+    monkeypatch.setenv("CONTACT_FROM_EMAIL", "enquiries@cengenai.com")
 
     class R:
         status_code = 401
