@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CMark } from "@/components/brand/CMark";
 
 /* Signature opening: the C network emerges, activates, transforms into a
@@ -15,6 +15,7 @@ const T = {
   TOTAL: 10200,
 };
 
+const MAX_PULSES = 26;
 const EASE = (t) => (t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3));
 
 function buildCNodes(R) {
@@ -71,17 +72,26 @@ function buildBrain(R) {
 
 export default function CinematicIntro({ onDone }) {
   const canvasRef = useRef(null);
-  const [phase, setPhase] = useState(0); // 0 engine, 1 leaving, 2 gone
+  const progressRef = useRef(null);
+  const [phase, setPhase] = useState(0); // 0 engine, 1 leaving
   const [showReveal, setShowReveal] = useState(false);
-  const [progress, setProgress] = useState(0);
   const doneRef = useRef(false);
+  const onDoneRef = useRef(onDone);
+  const leaveTimerRef = useRef(0);
 
-  const finish = () => {
+  // Always call the latest onDone without restarting the animation.
+  useEffect(() => {
+    onDoneRef.current = onDone;
+  }, [onDone]);
+
+  const finish = useCallback(() => {
     if (doneRef.current) return;
     doneRef.current = true;
     setPhase(1);
-    setTimeout(onDone, 480);
-  };
+    leaveTimerRef.current = window.setTimeout(() => onDoneRef.current?.(), 480);
+  }, []);
+
+  useEffect(() => () => clearTimeout(leaveTimerRef.current), []);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -89,14 +99,25 @@ export default function CinematicIntro({ onDone }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [finish]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
+
+    // Respect reduced-motion: show the brand reveal briefly, no animation.
+    const reduced =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      setShowReveal(true);
+      const t = setTimeout(finish, 1600);
+      return () => clearTimeout(t);
+    }
+
     const ctx = canvas.getContext("2d");
     if (!ctx) {
-      const t = setTimeout(onDone, 1600);
+      const t = setTimeout(finish, 1600);
       return () => clearTimeout(t);
     }
 
@@ -104,6 +125,47 @@ export default function CinematicIntro({ onDone }) {
     let H = 0;
     let dpr = 1;
     let R = 100;
+
+    let cNodes = [];
+    let cEdges = [];
+    let brain = { pts: [], edges: [] };
+    let rotated = []; // per-frame rotated/projected brain points
+    let morph = []; // index in cNodes -> index in brain.pts
+    let bloom = []; // remaining brain points: {point, parent, delay}
+    const pulses = [];
+
+    const build = () => {
+      cNodes = buildCNodes(R); // 0-12 outer arc, 13-20 inner ring, 21 center, 22-33 mid-arc
+      cEdges = [];
+      for (let i = 0; i < 12; i++) cEdges.push([i, i + 1]); // open arc — no wrap, keeps the C
+      for (let i = 0; i < 8; i++) cEdges.push([13 + i, 21]); // inner nodes to centre
+      for (let m = 0; m < 12; m++) {
+        cEdges.push([22 + m, m]); // mid nodes bridge their outer neighbours
+        cEdges.push([22 + m, m + 1]);
+      }
+      brain = buildBrain(R);
+      rotated = brain.pts.map(() => ({ x: 0, y: 0 }));
+
+      const idx = brain.pts.map((_, i) => i);
+      for (let i = idx.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [idx[i], idx[j]] = [idx[j], idx[i]];
+      }
+      morph = [];
+      for (let i = 0; i < cNodes.length && i < idx.length; i++) morph[i] = idx[i];
+
+      bloom = [];
+      const used = new Set(morph);
+      let bi = 0;
+      const parents = Math.max(1, morph.length);
+      for (let p = 0; p < brain.pts.length; p++) {
+        if (!used.has(p)) {
+          bloom.push({ point: p, parent: bi++ % parents, delay: 0.1 + Math.random() * 0.55 });
+        }
+      }
+      pulses.length = 0;
+    };
+
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 1.75);
       W = window.innerWidth;
@@ -117,59 +179,15 @@ export default function CinematicIntro({ onDone }) {
       build();
     };
 
-    let cNodes = [];
-    let cEdges = [];
-    let brain = { pts: [], edges: [] };
-    let morph = []; // index in cNodes -> index in brain.pts
-    let bloom = []; // remaining brain points: {parent, delay}
-    const pulses = [];
-
-    const build = () => {
-      cNodes = buildCNodes(R); // 0-12 outer arc, 13-20 inner ring, 21 center, 22-33 mid-arc
-      cEdges = [];
-      for (let i = 0; i < 12; i++) cEdges.push([i, i + 1]); // open arc — no wrap, keeps the C
-      for (let i = 0; i < 8; i++) cEdges.push([13 + i, 21]); // inner nodes to centre
-      for (let m = 0; m < 12; m++) {
-        cEdges.push([22 + m, m]); // mid nodes bridge their outer neighbours
-        cEdges.push([22 + m, m + 1]);
-      }
-      brain = buildBrain(R);
-      morph = [];
-      const idx = brain.pts.map((_, i) => i);
-      for (let i = idx.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [idx[i], idx[j]] = [idx[j], idx[i]];
-      }
-      for (let i = 0; i < cNodes.length && i < idx.length; i++) morph[i] = idx[i];
-      bloom = [];
-      const used = new Set(morph);
-      let bi = 0;
-      for (let p = 0; p < brain.pts.length; p++) {
-        if (!used.has(p)) bloom.push({ point: p, parent: bi++ % morph.length, delay: 0.1 + Math.random() * 0.55 });
-      }
-      pulses.length = 0;
-    };
-
     resize();
     window.addEventListener("resize", resize);
 
     const start = performance.now();
     let raf = 0;
     let last = 0;
+    let revealShown = false;
 
-    const spawnPulse = (edges, pts, count) => {
-      for (let i = 0; i < count; i++) {
-        if (edges.length === 0) return;
-        pulses.push({
-          edge: edges[Math.floor(Math.random() * edges.length)],
-          t: Math.random(),
-          speed: 0.006 + Math.random() * 0.008,
-          kind: "brain",
-        });
-      }
-    };
-
-    const drawCPos = (i, now) => cNodes[i];
+    const randomEdge = () => brain.edges[Math.floor(Math.random() * brain.edges.length)];
 
     const frame = (now) => {
       raf = requestAnimationFrame(frame);
@@ -177,25 +195,49 @@ export default function CinematicIntro({ onDone }) {
       const t = now - start;
       if (t - last < 8) return; // cap ~120fps
       last = t;
-      setProgress(Math.min(1, t / T.TOTAL));
+
+      if (progressRef.current) {
+        progressRef.current.style.width = `${Math.min(1, t / T.TOTAL) * 100}%`;
+      }
 
       const cx = W * 0.5;
       const cy = H * 0.52;
 
       /* background */
+      ctx.globalAlpha = 1;
       ctx.fillStyle = "#071B33";
       ctx.fillRect(0, 0, W, H);
       const glowPulse = 0.16 + 0.05 * Math.sin(t / 700);
-      let g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 3.2);
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 3.2);
       g.addColorStop(0, `rgba(20,87,217,${glowPulse + 0.14 * EASE((t - 200) / 900)})`);
       g.addColorStop(1, "rgba(20,87,217,0)");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
 
       const transformT = EASE((t - T.ACTIVATE_END) / (T.TRANSFORM_END - T.ACTIVATE_END));
-      const rotY = 0.38 * Math.sin(t / 2400) * (t > T.TRANSFORM_END * 0.7 ? 1 : t / (T.TRANSFORM_END * 0.7));
+      const rotRamp = t > T.TRANSFORM_END * 0.7 ? 1 : t / (T.TRANSFORM_END * 0.7);
+      const rotY = 0.38 * Math.sin(t / 2400) * rotRamp;
+      const cosR = Math.cos(rotY);
+      const sinR = Math.sin(rotY);
       const revealFade = 1 - EASE((t - (T.TOTAL - 1700)) / 1700);
-      if (t > T.TOTAL - 1900 && !doneRef.current) setShowReveal(true);
+
+      if (!revealShown && t > T.TOTAL - 1900 && !doneRef.current) {
+        revealShown = true;
+        setShowReveal(true);
+      }
+
+      // One shared rotation/projection for every brain-space element, so
+      // nodes, edges, bloom dots and pulses always line up.
+      if (transformT > 0) {
+        for (let i = 0; i < brain.pts.length; i++) {
+          const p = brain.pts[i];
+          const xr = p.x * cosR - p.z * sinR;
+          const zr = p.x * sinR + p.z * cosR;
+          const s = 1 + zr / (R * 4);
+          rotated[i].x = xr * s;
+          rotated[i].y = p.y * s;
+        }
+      }
 
       /* C edges */
       const cEdgeAlpha =
@@ -203,13 +245,13 @@ export default function CinematicIntro({ onDone }) {
           ? EASE((t - T.VOID_END * 0.6) / (T.EMERGE_END - T.VOID_END * 0.6))
           : 1 - EASE((t - T.ACTIVATE_END) / 900);
       if (cEdgeAlpha > 0.01) {
-        ctx.strokeStyle = `rgba(56,189,248,${0.5 * cEdgeAlpha})`;
+        ctx.strokeStyle = "rgba(56,189,248,0.5)";
         ctx.lineWidth = 1.4;
         cEdges.forEach(([a, b], i) => {
           const stagger = EASE((t - T.VOID_END * 0.6 - i * 60) / 500);
           if (stagger <= 0) return;
-          const pa = drawCPos(a);
-          const pb = drawCPos(b);
+          const pa = cNodes[a];
+          const pb = cNodes[b];
           ctx.globalAlpha = cEdgeAlpha * stagger;
           ctx.beginPath();
           ctx.moveTo(cx + pa.x, cy + pa.y);
@@ -220,36 +262,29 @@ export default function CinematicIntro({ onDone }) {
       }
 
       /* brain edges */
-      if (transformT > 0.25) {
-        const alpha = EASE((transformT - 0.25) / 0.75) * revealFade;
-        ctx.strokeStyle = `rgba(56,189,248,${0.3 * alpha})`;
+      const brainAlpha = transformT > 0.25 ? EASE((transformT - 0.25) / 0.75) * revealFade : 0;
+      if (brainAlpha > 0) {
+        ctx.strokeStyle = "rgba(56,189,248,0.3)";
         ctx.lineWidth = 1;
-        const rot = (p) => {
-          const xr = p.x * Math.cos(rotY) - p.z * Math.sin(rotY);
-          const zr = p.x * Math.sin(rotY) + p.z * Math.cos(rotY);
-          const s = 1 + zr / (R * 4);
-          return { x: cx + xr * s, y: cy + p.y * s };
-        };
         brain.edges.forEach(([a, b], i) => {
           const stagger = EASE((transformT - 0.25 - (i % 40) / 160) / 0.4);
           if (stagger <= 0) return;
-          ctx.globalAlpha = alpha * stagger * 0.8;
-          const pa = rot(brain.pts[a]);
-          const pb = rot(brain.pts[b]);
+          ctx.globalAlpha = brainAlpha * stagger * 0.8;
+          const pa = rotated[a];
+          const pb = rotated[b];
           ctx.beginPath();
-          ctx.moveTo(pa.x, pa.y);
-          ctx.lineTo(pb.x, pb.y);
+          ctx.moveTo(cx + pa.x, cy + pa.y);
+          ctx.lineTo(cx + pb.x, cy + pb.y);
           ctx.stroke();
         });
         ctx.globalAlpha = 1;
-        spawnPulse(brain.edges, brain.pts, 2);
       }
 
-      /* C nodes */
+      /* C nodes (morph into brain nodes) */
       cNodes.forEach((n, i) => {
         const born = EASE((t - T.VOID_END * 0.6 - i * 55) / 620);
         if (born <= 0) return;
-        const target = transformT > 0 && morph[i] != null ? brain.pts[morph[i]] : null;
+        const target = transformT > 0 && morph[i] != null ? rotated[morph[i]] : null;
         const px = target ? n.x + (target.x - n.x) * transformT : n.x;
         const py = target ? n.y + (target.y - n.y) * transformT : n.y;
         const activate = EASE((t - T.EMERGE_END - (i % 7) * 130) / 420);
@@ -264,51 +299,46 @@ export default function CinematicIntro({ onDone }) {
 
       /* blooming brain nodes */
       if (transformT > 0.2) {
-        brain.pts.forEach((p, i) => {
-          if (morph.includes(i)) return;
-          const info = bloom.find((b) => b.point === i);
-          if (!info) return;
+        ctx.fillStyle = "#7DD6FC";
+        for (let k = 0; k < bloom.length; k++) {
+          const info = bloom[k];
           const bt = EASE((transformT - 0.2 - info.delay) / 0.45);
-          if (bt <= 0) return;
+          if (bt <= 0) continue;
           const parent = cNodes[info.parent];
-          const px = parent.x + (p.x - parent.x) * bt;
-          const py = parent.y + (p.y - parent.y) * bt;
-          const rotA = 0.38 * Math.sin(t / 2400);
-          const xr = px * Math.cos(rotA) - p.z * Math.sin(rotA);
+          const dest = rotated[info.point];
+          const px = parent.x + (dest.x - parent.x) * bt;
+          const py = parent.y + (dest.y - parent.y) * bt;
           ctx.beginPath();
-          ctx.arc(cx + xr, cy + py, 1.6 + 1.2 * bt, 0, Math.PI * 2);
-          ctx.fillStyle = "#7DD6FC";
+          ctx.arc(cx + px, cy + py, 1.6 + 1.2 * bt, 0, Math.PI * 2);
           ctx.globalAlpha = revealFade * bt * 0.9;
           ctx.fill();
-          ctx.globalAlpha = 1;
-        });
+        }
+        ctx.globalAlpha = 1;
       }
 
-      /* travelling pulses */
-      if (t > T.EMERGE_END * 0.8 && t < T.REVEAL_END) {
-        if (pulses.length < 26 && Math.random() < 0.35) spawnPulse(brain.edges, brain.pts, 1);
+      /* travelling pulses — only once the brain network is visible */
+      if (brainAlpha > 0 && t < T.REVEAL_END && brain.edges.length) {
+        if (pulses.length < MAX_PULSES && Math.random() < 0.35) {
+          pulses.push({ edge: randomEdge(), t: 0, speed: 0.006 + Math.random() * 0.008 });
+        }
+        ctx.fillStyle = "rgba(125,214,252,0.95)";
         for (let i = pulses.length - 1; i >= 0; i--) {
           const p = pulses[i];
           p.t += p.speed;
           if (p.t >= 1) {
-            if (brain.edges.length) p.edge = brain.edges[Math.floor(Math.random() * brain.edges.length)];
+            p.edge = randomEdge();
             p.t = 0;
           }
-          const [a, b] = p.edge;
-          const pa = brain.pts[a];
-          const pb = brain.pts[b];
-          const rotA = 0.38 * Math.sin(t / 2400);
-          const x1 = pa.x * Math.cos(rotA) - pa.z * Math.sin(rotA);
-          const x2 = pb.x * Math.cos(rotA) - pb.z * Math.sin(rotA);
-          const x = x1 + (x2 - x1) * p.t;
+          const pa = rotated[p.edge[0]];
+          const pb = rotated[p.edge[1]];
+          const x = pa.x + (pb.x - pa.x) * p.t;
           const y = pa.y + (pb.y - pa.y) * p.t;
           ctx.beginPath();
           ctx.arc(cx + x, cy + y, 1.8, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(125,214,252,0.95)";
-          ctx.globalAlpha = revealFade;
+          ctx.globalAlpha = brainAlpha;
           ctx.fill();
-          ctx.globalAlpha = 1;
         }
+        ctx.globalAlpha = 1;
       }
 
       if (t >= T.TOTAL) finish();
@@ -319,13 +349,13 @@ export default function CinematicIntro({ onDone }) {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
     };
-  }, [onDone]);
+  }, [finish]);
 
-  const reveal = phase === 1;
+  const leaving = phase === 1;
 
   return (
     <div
-      className={`intro-root transition-opacity duration-500 ${reveal ? "opacity-0" : "opacity-100"}`}
+      className={`intro-root transition-opacity duration-500 ${leaving ? "opacity-0" : "opacity-100"}`}
       aria-label="Cengen AI brand introduction"
       role="dialog"
       aria-modal="true"
@@ -339,7 +369,7 @@ export default function CinematicIntro({ onDone }) {
       >
         SKIP INTRO
       </button>
-      <div className="intro-progress" style={{ width: `${progress * 100}%` }} data-testid="intro-progress-bar" />
+      <div ref={progressRef} className="intro-progress" style={{ width: "0%" }} data-testid="intro-progress-bar" />
       {showReveal && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-6" data-testid="intro-brand-reveal">
           <CMark size={72} id="intro" />
