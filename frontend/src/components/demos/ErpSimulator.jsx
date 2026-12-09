@@ -66,7 +66,7 @@ export default function ErpSimulator() {
 
   return (
     <div className="card-surface p-6 sm:p-8" data-testid="erp-simulator">
-      <p className="text-sm text-slate-400">
+      <p className="text-sm text-soft">
         A polished simulation of a connected ERPNext-style flow — enquiry to
         invoice with zero re-entry. Totals and stock are sample data.
       </p>
@@ -79,7 +79,7 @@ export default function ErpSimulator() {
             data-testid="erp-item-select"
             value={item.name}
             onChange={(e) => setItem(ITEMS.find((i) => i.name === e.target.value))}
-            className="mt-2 w-full rounded-lg border border-sky-500/25 bg-ink p-3 font-body text-sm text-slate-200 focus:border-sky"
+            className="mt-2 w-full rounded-lg border border-sky-500/25 bg-ink p-3 font-body text-sm text-soft focus:border-sky"
           >
             {ITEMS.map((i) => (
               <option key={i.name} value={i.name}>{i.name} — stock {i.stock}</option>
@@ -96,7 +96,7 @@ export default function ErpSimulator() {
             max={999}
             value={qty}
             onChange={(e) => setQty(Math.max(1, Math.min(999, +e.target.value || 1)))}
-            className="mt-2 w-full rounded-lg border border-sky-500/25 bg-ink p-3 font-body text-sm text-slate-200 focus:border-sky"
+            className="mt-2 w-full rounded-lg border border-sky-500/25 bg-ink p-3 font-body text-sm text-soft focus:border-sky"
           />
         </div>
         <div className="flex gap-3">
@@ -121,13 +121,13 @@ export default function ErpSimulator() {
           >
             <p className="flex items-center justify-between font-display text-sm font-bold text-white">
               {String(i + 1).padStart(2, "0")} · {c.t}
-              {c.ok && <span className="rounded-full bg-sky/15 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-widest text-sky">done</span>}
+              {c.ok && <span className="rounded-full bg-sky/15 px-2.5 py-0.5 font-body font-medium text-xs text-sky">done</span>}
             </p>
             <p className="mono-row mt-2">{c.body}</p>
           </li>
         ))}
       </ol>
-      <p className="mt-5 text-[11px] text-slate-500">
+      <p className="mt-5 text-[11px] text-dim">
         Demonstration only — this is not connected to any live ERPNext instance.
       </p>
     </div>

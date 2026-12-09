@@ -32,14 +32,14 @@ const PipelineVisual = () => {
             {STAGES.map((s, i) => (
               <g key={s.label}>
                 <rect x="20" y={s.y - 26} width="420" height="52" rx="10" fill="#0A2445" stroke="#38BDF8" strokeOpacity="0.45" />
-                <circle cx="48" cy={s.y} r="5" fill={i === 1 ? "#EAF3FF" : "#38BDF8"} className={reduce ? "" : "pulse-dot"} style={{ animationDelay: `${i * 0.4}s` }} />
-                <text x="70" y={s.y - 2} fill="#fff" fontSize="15" fontWeight="700" fontFamily="Manrope, sans-serif">{s.label}</text>
-                <text x="70" y={s.y + 15} fill="#7E93AE" fontSize="11" fontFamily="Inter, sans-serif">{s.sub}</text>
-                <text x="428" y={s.y + 4} fill="#38BDF8" fontSize="10" fontFamily="'JetBrains Mono', monospace" textAnchor="end">{`0${i + 1}`}</text>
+                <circle cx="48" cy={s.y} r="5" fill="#38BDF8" className={reduce ? "" : "pulse-dot"} style={{ animationDelay: `${i * 0.4}s` }} />
+                <text x="70" y={s.y - 2} fill="#7DE3FF" fontSize="15" fontWeight="700" fontFamily="Manrope, sans-serif">{s.label}</text>
+                <text x="70" y={s.y + 15} fill="#B4C6EA" fontSize="12" fontFamily="Inter, sans-serif">{s.sub}</text>
+                <text x="428" y={s.y + 4} fill="#38BDF8" fontSize="10" fontFamily="Inter, sans-serif" fontWeight="600" textAnchor="end">{`0${i + 1}`}</text>
               </g>
             ))}
           </svg>
-          <div className="mt-3 flex items-center justify-between border-t border-white/10 px-1 pt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">
+          <div className="mt-3 flex items-center justify-between border-t border-white/10 px-1 pt-3 font-body font-medium text-xs text-dim">
             <span>Cengen system flow</span>
             <span>Illustrative</span>
           </div>
@@ -50,18 +50,18 @@ const PipelineVisual = () => {
           style={{ transform: "translate(calc(var(--px,0) * 10px), calc(var(--py,0) * 8px))" }}
           data-testid="hero-chip-lead"
         >
-          <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-400">Lead intake</p>
-          <p className="mt-1 font-display text-[13px] font-bold text-white">New enquiry · qualified</p>
-          <p className="text-[11px] text-sky">Routed to sales · no retyping</p>
+          <p className="font-body font-medium text-xs text-soft">Lead intake</p>
+          <p className="mt-1 font-display text-[13px] font-bold text-head">New enquiry · qualified</p>
+          <p className="text-xs text-soft">Routed to sales · no retyping</p>
         </div>
         <div
-          className={`absolute -bottom-9 left-3 hidden rounded-xl border border-sky-500/25 bg-navy px-4 py-3 shadow-2xl sm:block ${reduce ? "" : "hero-float-b"}`}
+          className={`absolute -bottom-14 left-3 hidden rounded-xl border border-sky-500/25 bg-navy px-4 py-3 shadow-2xl sm:block ${reduce ? "" : "hero-float-b"}`}
           style={{ transform: "translate(calc(var(--px,0) * -12px), calc(var(--py,0) * -9px))" }}
           data-testid="hero-chip-order"
         >
-          <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-400">Operations</p>
-          <p className="mt-1 font-display text-[13px] font-bold text-white">Order → stock → report</p>
-          <p className="text-[11px] text-sky">One connected record</p>
+          <p className="font-body font-medium text-xs text-soft">Operations</p>
+          <p className="mt-1 font-display text-[13px] font-bold text-head">Order → stock → report</p>
+          <p className="text-xs text-soft">One connected record</p>
         </div>
       </motion.div>
     </div>
@@ -108,7 +108,7 @@ export default function HeroSection({ ready }) {
               ]}
             />
           </h1>
-          <motion.p {...anim(0.5)} className="mt-7 max-w-[36em] text-base leading-relaxed text-slate-300 sm:text-lg" data-testid="hero-supporting-copy">
+          <motion.p {...anim(0.5)} className="mt-7 max-w-[36em] text-base leading-relaxed text-soft sm:text-lg" data-testid="hero-supporting-copy">
             Practical AI agents, intelligent automation and business software that
             eliminate operational friction and help businesses move faster.
           </motion.p>
@@ -130,7 +130,7 @@ export default function HeroSection({ ready }) {
               Explore Our Capabilities <ArrowDown size={16} strokeWidth={2.4} />
             </button>
           </motion.div>
-          <motion.div {...anim(0.74)} className="mt-12 flex flex-wrap gap-x-8 gap-y-3 font-mono text-[10.5px] uppercase tracking-[0.2em] text-slate-500">
+          <motion.div {...anim(0.74)} className="mt-12 flex flex-wrap gap-x-8 gap-y-3 font-body font-medium text-xs text-dim">
             <span>AI agents</span>
             <span>Workflow automation</span>
             <span>ERPNext &amp; Frappe</span>

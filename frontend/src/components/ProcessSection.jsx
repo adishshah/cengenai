@@ -15,7 +15,7 @@ export default function ProcessSection() {
         <Reveal>
           <span className="lbl">07 — Approach</span>
           <h2 className="mt-5 max-w-3xl font-display text-3xl font-bold tracking-tight sm:text-4xl">
-            You stay in control <span className="text-cblue">at every stage.</span>
+            You stay in control <span className="text-vio">at every stage.</span>
           </h2>
         </Reveal>
 
@@ -24,16 +24,16 @@ export default function ProcessSection() {
             <Reveal as="li" key={t} delay={0.06 * i}>
               <div className="relative border-t-2 border-cblue/60 pt-5">
                 <span className="absolute -top-[5px] left-0 h-2 w-2 rounded-full bg-cblue" aria-hidden="true" />
-                <p className="font-mono text-[11px] tracking-[0.2em] text-cblue">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-2 font-display text-[1.05rem] font-bold text-navy">{t}</h3>
-                <p className="mt-2 text-[0.87rem] leading-relaxed text-slate-600">{d}</p>
+                <p className="font-body font-medium text-[13px] text-cblue">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="mt-2 font-display text-[1.05rem] font-bold text-cblue">{t}</h3>
+                <p className="mt-2 text-[0.87rem] leading-relaxed text-body">{d}</p>
               </div>
             </Reveal>
           ))}
         </ol>
 
         <Reveal delay={0.15}>
-          <p className="mt-12 max-w-3xl text-[0.95rem] leading-relaxed text-slate-600">
+          <p className="mt-12 max-w-3xl text-[0.95rem] leading-relaxed text-body">
             Each stage ends with a review gate where you approve scope and
             acceptance criteria. Your team is involved throughout — and the
             system, access and documentation are yours at handover.

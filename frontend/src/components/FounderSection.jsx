@@ -20,7 +20,7 @@ export default function FounderSection() {
                 <CMark size={110} id="founder" />
               </div>
               {LOCATION && (
-                <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.28em] text-slate-500">
+                <p className="mt-6 font-body font-medium text-xs text-dim">
                   {LOCATION}
                 </p>
               )}
@@ -39,13 +39,13 @@ export default function FounderSection() {
               {FOUNDER_NAME}
             </p>
             {FOUNDER_ROLE && (
-              <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.2em] text-sky">
+              <p className="mt-1 font-body font-medium text-[13px] text-sky">
                 {FOUNDER_ROLE}
               </p>
             )}
           </div>
 
-          <p className="mt-4 max-w-2xl text-[0.98rem] leading-relaxed text-slate-300" data-testid="founder-bio">
+          <p className="mt-4 max-w-2xl text-[0.98rem] leading-relaxed text-soft" data-testid="founder-bio">
             {FOUNDER_BIO}
           </p>
 
@@ -53,10 +53,10 @@ export default function FounderSection() {
             <dl className="mt-8 grid max-w-2xl gap-3 sm:grid-cols-3" data-testid="founder-highlights">
               {FOUNDER_HIGHLIGHTS.map(({ label, value }) => (
                 <div key={label} className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-500">
+                  <dt className="font-display text-sm font-bold text-head">
                     {label}
                   </dt>
-                  <dd className="mt-2 text-sm leading-snug text-slate-200">{value}</dd>
+                  <dd className="mt-2 text-sm leading-snug text-soft">{value}</dd>
                 </div>
               ))}
             </dl>

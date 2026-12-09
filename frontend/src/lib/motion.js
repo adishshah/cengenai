@@ -39,7 +39,7 @@ export const KineticLines = ({ lines, className = "", lineClassName = "", active
     return (
       <span className={className}>
         {lines.map((l, i) => (
-          <span key={i} className={lineClassName}>{l}</span>
+          <span key={i} className={`block ${lineClassName}`}>{l}</span>
         ))}
       </span>
     );

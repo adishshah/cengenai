@@ -11,7 +11,7 @@ const ITEMS = [
 export default function Marquee() {
   return (
     <div className="marquee border-y border-sky-500/10 bg-navy/60 py-5" aria-label="What Cengen builds" data-testid="brand-marquee">
-      <div className="marquee-track font-mono text-[11px] uppercase tracking-[0.26em] text-slate-400">
+      <div className="marquee-track font-body font-medium text-[13px] text-soft">
         {ITEMS.map((t) => (
           <span key={t} className="inline-flex items-center gap-3.5">
             {t}

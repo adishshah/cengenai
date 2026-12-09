@@ -62,7 +62,7 @@ export default function ContactSection() {
   );
 
   const inputCls = (bad) =>
-    `mt-2 w-full rounded-lg border bg-ink p-3.5 font-body text-sm text-slate-200 placeholder:text-slate-600 focus:border-sky ${bad ? "border-red-500/70" : "border-sky-500/25"}`;
+    `mt-2 w-full rounded-lg border bg-ink p-3.5 font-body text-sm text-soft placeholder:text-dim/70 focus:border-sky ${bad ? "border-red-500/70" : "border-sky-500/25"}`;
 
   return (
     <section className="relative py-24 sm:py-28" id="contact" data-testid="contact-section">
@@ -73,7 +73,7 @@ export default function ContactSection() {
           <h2 className="mt-5 max-w-xl font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Tell us what slows your business <span className="text-sky">down.</span>
           </h2>
-          <p className="mt-5 max-w-md text-base leading-relaxed text-slate-400">
+          <p className="mt-5 max-w-md text-base leading-relaxed text-soft">
             Start with a conversation. We'll understand the workflow and suggest a
             practical next step — with no obligation.
           </p>
@@ -88,11 +88,11 @@ export default function ContactSection() {
               >
                 <ch.icon size={19} className="text-sky" aria-hidden="true" />
                 <span className="font-display text-[0.95rem] font-bold text-white">{ch.label}</span>
-                <ArrowUpRight size={16} className="ml-auto text-slate-500 transition group-hover:text-sky" aria-hidden="true" />
+                <ArrowUpRight size={16} className="ml-auto text-dim transition group-hover:text-sky" aria-hidden="true" />
               </a>
             ))}
           </div>
-          <p className="mt-6 max-w-md font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500" data-testid="contact-placeholder-note">
+          <p className="mt-6 max-w-md font-body font-medium text-xs text-dim" data-testid="contact-placeholder-note">
             Pre-launch note: contact details above are placeholders — replace in config before launch
           </p>
         </Reveal>
@@ -113,7 +113,7 @@ export default function ContactSection() {
                 <textarea id="contact-message" data-testid="contact-input-message" rows={4} maxLength={800} value={form.x} onChange={set("x")} aria-invalid={!!errors.x} className={inputCls(errors.x)} placeholder="What is slowing your business down?" />,
                 errors.x)}
               <div>
-                <label htmlFor="contact-consent" className="flex gap-3 text-[0.83rem] leading-relaxed text-slate-400">
+                <label htmlFor="contact-consent" className="flex gap-3 text-[0.83rem] leading-relaxed text-soft">
                   <input id="contact-consent" data-testid="contact-consent-checkbox" type="checkbox" checked={form.k} onChange={set("k")} className="mt-1 h-4 w-4 accent-[#38BDF8]" />
                   <span>
                     I agree Cengen AI may use these details to reply to my enquiry,
@@ -138,7 +138,7 @@ export default function ContactSection() {
                   )}
                 </p>
               )}
-              <p className="text-[11px] leading-relaxed text-slate-500">
+              <p className="text-[11px] leading-relaxed text-dim">
                 This opens your email app with a prepared message. You decide
                 whether to send it — this website does not send or store anything.
               </p>

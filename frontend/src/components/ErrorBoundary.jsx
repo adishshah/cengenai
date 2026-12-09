@@ -19,7 +19,7 @@ class ErrorBoundary extends React.Component {
             <h1 className="font-display text-2xl font-bold text-white">
               Something interrupted this experience.
             </h1>
-            <p className="mt-3 text-sm text-slate-400">
+            <p className="mt-3 text-sm text-soft">
               Please refresh the page. The issue has been contained to this
               view — the rest of the site is unaffected.
             </p>

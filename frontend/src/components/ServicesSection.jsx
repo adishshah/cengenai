@@ -1,20 +1,53 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Ear, Brain, Zap, RefreshCw } from "lucide-react";
 import { Reveal, scrollToId } from "@/lib/motion";
 
 /* --- custom visualisations per service --- */
+const LOOP_STEPS = [
+  // title, note, icon, node x/y, label x, label y, text anchor
+  ["Listen", "Reads the enquiry", Ear, 220, 80, 220, 24, "middle"],
+  ["Understand", "Finds the intent", Brain, 310, 170, 342, 167, "start"],
+  ["Act", "Replies and updates", Zap, 220, 260, 220, 308, "middle"],
+  ["Improve", "Takes feedback", RefreshCw, 130, 170, 98, 167, "end"],
+];
+
+/* clockwise arc between two neighbouring nodes, leaving a gap around each */
+const loopArc = (i) => {
+  const point = (deg) => {
+    const r = (deg * Math.PI) / 180;
+    return `${220 + 90 * Math.cos(r)} ${170 + 90 * Math.sin(r)}`;
+  };
+  const start = -90 + i * 90;
+  return `M ${point(start + 19)} A 90 90 0 0 1 ${point(start + 71)}`;
+};
+
 const AgentLoopViz = () => (
-  <svg viewBox="0 0 300 220" className="h-auto w-full" role="img" aria-label="Agent loop: perceive, understand, act, learn">
-    <circle cx="150" cy="110" r="64" fill="none" stroke="rgba(56,189,248,0.35)" strokeWidth="1.5" className="flow" />
-    {[
-      ["Perceive", 150, 30], ["Understand", 244, 110], ["Act", 150, 196], ["Learn", 56, 110],
-    ].map(([t, x, y]) => (
-      <g key={t}>
-        <circle cx={x} cy={y} r="17" fill="#0A2445" stroke="#38BDF8" strokeOpacity="0.6" />
-        <circle cx={x} cy={y} r="4.5" fill="#38BDF8" className="pulse-dot" />
-        <text x={x} y={y + (y < 110 ? -26 : 38)} fill="#CFE0F5" fontSize="11.5" fontFamily="Inter" textAnchor="middle">{t}</text>
+  <svg viewBox="0 0 440 340" className="h-auto w-full" role="img" aria-label="AI agent loop: listen, understand, act, improve">
+    <defs>
+      <linearGradient id="agent-core" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#1457D9" />
+        <stop offset="100%" stopColor="#5936FF" />
+      </linearGradient>
+      <marker id="agent-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="#7DE3FF" strokeWidth="1.8" />
+      </marker>
+    </defs>
+    {LOOP_STEPS.map(([title], i) => (
+      <path key={title} d={loopArc(i)} fill="none" stroke="#38BDF8" strokeWidth="1.8" markerEnd="url(#agent-arrow)" />
+    ))}
+    <circle cx="220" cy="170" r="46" fill="url(#agent-core)" />
+    <g fill="#fff" fontFamily="Manrope, sans-serif" fontWeight="800" fontSize="16" textAnchor="middle">
+      <text x="220" y="167">AI</text>
+      <text x="220" y="187">Agent</text>
+    </g>
+    {LOOP_STEPS.map(([title, note, Icon, x, y, tx, ty, anchor], i) => (
+      <g key={title}>
+        <circle cx={x} cy={y} r="29" fill="none" stroke="#7DE3FF" strokeWidth="2" className="agent-halo" style={{ animationDelay: `${i * 2}s` }} />
+        <circle cx={x} cy={y} r="24" fill="#0F325E" stroke="#38BDF8" strokeWidth="1.5" />
+        <Icon x={x - 11} y={y - 11} width={22} height={22} color="#7DE3FF" aria-hidden="true" />
+        <text x={tx} y={ty} fill="#7DE3FF" fontSize="15" fontWeight="700" fontFamily="Manrope, sans-serif" textAnchor={anchor}>{title}</text>
+        <text x={tx} y={ty + 17} fill="#B4C6EA" fontSize="11" fontFamily="Inter, sans-serif" textAnchor={anchor}>{note}</text>
       </g>
     ))}
-    <text x="150" y="115" fill="#EAF3FF" fontSize="12" fontFamily="'JetBrains Mono'" textAnchor="middle">AGENT</text>
   </svg>
 );
 
@@ -26,7 +59,7 @@ const AutomationViz = () => (
     {[[40, 110, "Event"], [265, 40, "CRM"], [265, 110, "ERP"], [265, 180, "Notify"]].map(([x, y, t]) => (
       <g key={t}>
         <rect x={x - 24} y={y - 15} width="48" height="30" rx="7" fill="#0A2445" stroke="#38BDF8" strokeOpacity="0.6" />
-        <text x={x} y={y + 4} fill="#EAF3FF" fontSize="10.5" fontFamily="Inter" textAnchor="middle">{t}</text>
+        <text x={x} y={y + 4} fill="#EAF3FF" fontSize="10.5" fontFamily="Inter, sans-serif" textAnchor="middle">{t}</text>
       </g>
     ))}
   </svg>
@@ -41,7 +74,7 @@ const ErpNextViz = () => (
         <g key={t}>
           <rect x={x} y={y} width="76" height="52" rx="8" fill="#0A2445" stroke="#38BDF8" strokeOpacity="0.5" />
           <circle cx={x + 13} cy={y + 15} r="3.4" fill="#38BDF8" className="pulse-dot" style={{ animationDelay: `${i * 0.35}s` }} />
-          <text x={x + 24} y={y + 19} fill="#EAF3FF" fontSize="10.5" fontFamily="Inter">{t}</text>
+          <text x={x + 24} y={y + 19} fill="#EAF3FF" fontSize="10.5" fontFamily="Inter, sans-serif">{t}</text>
           <rect x={x + 10} y={y + 32} width="42" height="4" rx="2" fill="rgba(56,189,248,0.3)" />
         </g>
       );
@@ -56,7 +89,7 @@ const SoftwareViz = () => (
     ].map(([t, y], i) => (
       <g key={t}>
         <rect x="45" y={y} width="210" height="36" rx="8" fill={i === 1 ? "#1457D9" : "#0A2445"} stroke="#38BDF8" strokeOpacity="0.5" />
-        <text x="150" y={y + 23} fill="#EAF3FF" fontSize="11.5" fontFamily="Inter" textAnchor="middle">{t}</text>
+        <text x="150" y={y + 23} fill="#EAF3FF" fontSize="11.5" fontFamily="Inter, sans-serif" textAnchor="middle">{t}</text>
       </g>
     ))}
   </svg>
@@ -115,7 +148,7 @@ export default function ServicesSection() {
           <h2 className="mt-5 max-w-3xl font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Four capabilities. <span className="text-sky">One goal: work that flows.</span>
           </h2>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-400">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-soft">
             We start with the business problem. AI is not always the answer — if a
             simpler automation or process change works better, we will say so.
           </p>
@@ -129,21 +162,21 @@ export default function ServicesSection() {
                 data-testid={`service-card-${s.n}`}
               >
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-sky">{s.n}</p>
+                  <p className="font-body font-medium text-[13px] text-sky">{s.n}</p>
                   <h3 className="mt-3 font-display text-2xl font-bold text-white sm:text-[1.7rem]">{s.title}</h3>
                   <p className="mt-1 text-sm font-medium text-sky/90">{s.tag}</p>
                   <dl className="mt-6 space-y-4">
                     <div>
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">The problem</dt>
-                      <dd className="mt-1 text-[0.93rem] leading-relaxed text-slate-300">{s.problem}</dd>
+                      <dt className="font-display text-sm font-bold text-head">The problem</dt>
+                      <dd className="mt-1 text-[0.93rem] leading-relaxed text-soft">{s.problem}</dd>
                     </div>
                     <div>
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">What we implement</dt>
-                      <dd className="mt-1 text-[0.93rem] leading-relaxed text-slate-300">{s.impl}</dd>
+                      <dt className="font-display text-sm font-bold text-head">What we implement</dt>
+                      <dd className="mt-1 text-[0.93rem] leading-relaxed text-soft">{s.impl}</dd>
                     </div>
                     <div>
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">Business application</dt>
-                      <dd className="mt-1 text-[0.93rem] leading-relaxed text-slate-300">{s.apply}</dd>
+                      <dt className="font-display text-sm font-bold text-head">Business application</dt>
+                      <dd className="mt-1 text-[0.93rem] leading-relaxed text-soft">{s.apply}</dd>
                     </div>
                   </dl>
                   <button

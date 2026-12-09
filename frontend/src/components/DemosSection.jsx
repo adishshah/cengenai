@@ -21,7 +21,7 @@ export default function DemosSection() {
           <h2 className="mt-5 max-w-3xl font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Try it <span className="text-sky">before we talk.</span>
           </h2>
-          <p className="mt-4 inline-block rounded-full border border-sky-500/30 bg-cblue/10 px-4 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.18em] text-sky">
+          <p className="mt-4 inline-block rounded-full border border-sky-500/30 bg-cblue/10 px-4 py-1.5 font-body font-medium text-xs text-sky">
             Local deterministic demonstration — nothing is sent, no client data
           </p>
         </Reveal>
@@ -38,7 +38,7 @@ export default function DemosSection() {
                 data-testid={`demo-tab-${t.id}`}
                 onClick={() => setTab(i)}
                 className={`rounded-md px-5 py-2.5 font-body text-sm font-semibold transition ${
-                  tab === i ? "bg-sky text-navy" : "text-slate-300 hover:text-white"
+                  tab === i ? "bg-sky text-navy" : "text-soft hover:text-white"
                 }`}
               >
                 {t.label}

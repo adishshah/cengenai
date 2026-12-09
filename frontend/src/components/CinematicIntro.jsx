@@ -365,9 +365,9 @@ export default function CinematicIntro({ onDone }) {
         type="button"
         onClick={finish}
         data-testid="skip-cinematic-intro-button"
-        className="intro-skip rounded-md border border-white/25 bg-navy/60 px-4 py-2 font-body text-xs font-semibold tracking-widest text-white/90 backdrop-blur transition hover:border-white hover:text-white"
+        className="intro-skip rounded-md border border-white/25 bg-navy/60 px-4 py-2 font-body text-xs font-semibold text-white/90 backdrop-blur transition hover:border-white hover:text-white"
       >
-        SKIP INTRO
+        Skip intro
       </button>
       <div ref={progressRef} className="intro-progress" style={{ width: "0%" }} data-testid="intro-progress-bar" />
       {showReveal && (
@@ -376,7 +376,7 @@ export default function CinematicIntro({ onDone }) {
           <p className="font-display text-3xl font-extrabold tracking-[0.18em] text-white sm:text-4xl">
             CENGEN <span className="text-sky">AI</span>
           </p>
-          <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-slate-400">
+          <p className="font-body font-medium text-[13px] text-soft">
             Practical AI systems · Surat, Gujarat
           </p>
         </div>

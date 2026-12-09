@@ -52,9 +52,9 @@ export default function IndustriesSection() {
         <Reveal>
           <span className="lbl">04 — Industries</span>
           <h2 className="mt-5 max-w-3xl font-display text-3xl font-bold tracking-tight sm:text-4xl">
-            Where connected systems <span className="text-cblue">typically help.</span>
+            Where connected systems <span className="text-vio">typically help.</span>
           </h2>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-500">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-body">
             Plausible applications for businesses like these. These are scenarios
             we design for — not claims of past client projects.
           </p>
@@ -68,13 +68,13 @@ export default function IndustriesSection() {
                   <img src={ind.img} alt={`${ind.name} — illustrative industry context`} loading="lazy" />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <h3 className="font-display text-lg font-bold text-navy">{ind.name}</h3>
-                  <p className="mt-3 text-[0.9rem] leading-relaxed text-slate-600">
-                    <b className="font-semibold text-navy">Typical problem — </b>
+                  <h3 className="font-display text-lg font-bold text-cblue">{ind.name}</h3>
+                  <p className="mt-3 text-[0.9rem] leading-relaxed text-body">
+                    <b className="font-semibold text-cblue">Typical problem — </b>
                     {ind.problem}
                   </p>
-                  <p className="mt-2 text-[0.9rem] leading-relaxed text-slate-600">
-                    <b className="font-semibold text-cblue">How systems help — </b>
+                  <p className="mt-2 text-[0.9rem] leading-relaxed text-body">
+                    <b className="font-semibold text-vio">How systems help — </b>
                     {ind.solution}
                   </p>
                 </div>

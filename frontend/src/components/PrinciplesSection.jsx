@@ -37,8 +37,8 @@ export default function PrinciplesSection() {
                   className="text-sky transition group-hover:scale-110"
                   aria-hidden="true"
                 />
-                <h3 className="mt-4 font-display text-[1.02rem] font-bold text-white">{p.t}</h3>
-                <p className="mt-2 text-[0.88rem] leading-relaxed text-slate-400">{p.d}</p>
+                <h3 className="mt-4 font-display text-[1.02rem] font-bold text-head">{p.t}</h3>
+                <p className="mt-2 text-[0.88rem] leading-relaxed text-soft">{p.d}</p>
               </div>
             </Reveal>
           ))}

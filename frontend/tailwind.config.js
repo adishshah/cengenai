@@ -14,14 +14,18 @@ module.exports = {
         elev: "#0A2445",
         subl: "#0F325E",
         cblue: "#1457D9",
-        sky: "#38BDF8",
+        sky: { DEFAULT: "#38BDF8", 500: "#38BDF8" },
         pale: "#EAF3FF",
-        vio: "#5936FF"
+        vio: "#5936FF",
+        head: "#7DE3FF",   // bright headings on dark
+        soft: "#B4C6EA",   // descriptions on dark
+        dim: "#8EA3CC",    // fine print on dark
+        body: "#4D5F8A"    // descriptions on light
       },
       fontFamily: {
         display: ["Manrope", "ui-sans-serif", "system-ui", "sans-serif"],
         body: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"]
+        mono: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"]
       },
       keyframes: {
         'accordion-down': {

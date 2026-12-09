@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ArrowDown } from "lucide-react";
 import { Reveal } from "@/lib/motion";
 
 const FAQS = [
@@ -21,7 +22,7 @@ export default function FaqSection() {
         <Reveal>
           <span className="lbl">09 — Questions</span>
           <h2 className="mt-5 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-            Fair questions, <span className="text-cblue">straight answers.</span>
+            Fair questions, <span className="text-vio">straight answers.</span>
           </h2>
         </Reveal>
 
@@ -36,14 +37,12 @@ export default function FaqSection() {
                   onClick={() => setOpen(open === i ? -1 : i)}
                   className="flex w-full items-center justify-between gap-6 py-5 text-left"
                 >
-                  <span className="font-display text-[1.02rem] font-bold text-navy">{q}</span>
+                  <span className="font-display text-[1.02rem] font-bold text-cblue">{q}</span>
                   <span
-                    className={`shrink-0 text-cblue transition-transform duration-300 ${open === i ? "rotate-45" : ""}`}
+                    className={`shrink-0 text-cblue transition-transform duration-300 ${open === i ? "rotate-180" : ""}`}
                     aria-hidden="true"
                   >
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M8 1v14M1 8h14" />
-                    </svg>
+                    <ArrowDown size={18} strokeWidth={2.4} />
                   </span>
                 </button>
                 <div
@@ -51,7 +50,7 @@ export default function FaqSection() {
                   style={{ gridTemplateRows: open === i ? "1fr" : "0fr" }}
                 >
                   <div className="overflow-hidden">
-                    <p className="pb-5 text-[0.93rem] leading-relaxed text-slate-600">{a}</p>
+                    <p className="pb-5 text-[0.93rem] leading-relaxed text-body">{a}</p>
                   </div>
                 </div>
               </div>

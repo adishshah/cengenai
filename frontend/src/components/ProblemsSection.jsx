@@ -50,7 +50,7 @@ export default function ProblemsSection() {
           <span className="lbl">01 — The friction</span>
           <h2 className="mt-5 max-w-3xl font-display text-3xl font-bold tracking-tight sm:text-4xl">
             The work is happening.{" "}
-            <span className="text-cblue">The systems should keep up.</span>
+            <span className="text-vio">The systems should keep up.</span>
           </h2>
         </Reveal>
 
@@ -84,10 +84,10 @@ export default function ProblemsSection() {
           {ROWS.map((r, i) => (
             <Reveal key={r.title} delay={0.05 * i}>
               <div className="card-surface h-full p-6">
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-cblue">
+                <p className="font-body font-medium text-xs text-cblue">
                   {String(i + 1).padStart(2, "0")}
                 </p>
-                <h3 className="mt-3 font-display text-lg font-bold text-navy">{r.title}</h3>
+                <h3 className="mt-3 font-display text-lg font-bold text-cblue">{r.title}</h3>
                 <div className="mt-3 min-h-[72px]">
                   <AnimatePresence mode="wait">
                     <motion.p
@@ -101,7 +101,7 @@ export default function ProblemsSection() {
                     </motion.p>
                   </AnimatePresence>
                 </div>
-                <p className="mt-2 font-mono text-[9.5px] uppercase tracking-[0.18em] text-slate-400">
+                <p className="mt-2 font-body font-medium text-xs text-body">
                   {mode === "today" ? "Before" : "After"}
                 </p>
               </div>
@@ -110,7 +110,7 @@ export default function ProblemsSection() {
         </div>
 
         <Reveal delay={0.1}>
-          <p className="mt-8 max-w-2xl text-sm text-slate-500">
+          <p className="mt-8 max-w-2xl text-sm text-body">
             A realistic picture of the operational friction we design against —
             not a list of client claims.
           </p>

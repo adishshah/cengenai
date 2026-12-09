@@ -58,7 +58,7 @@ export default function WorkflowSection() {
           <h2 className="mt-5 max-w-3xl font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
             One enquiry. <span className="text-sky">Five connected moves.</span>
           </h2>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-400">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-soft">
             Select any stage to inspect what happens inside. The pulse shows
             information travelling through the system.
           </p>
@@ -80,7 +80,7 @@ export default function WorkflowSection() {
                     className="group relative flex w-full flex-col items-center gap-3 px-2 text-center"
                   >
                     <span
-                      className={`relative z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 font-mono text-xs transition ${
+                      className={`relative z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 font-body font-medium text-xs transition ${
                         active === i
                           ? "border-sky bg-sky text-navy shadow-[0_0_24px_rgba(56,189,248,0.5)]"
                           : "border-sky/40 bg-navy text-sky group-hover:border-sky"
@@ -88,7 +88,7 @@ export default function WorkflowSection() {
                     >
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className={`font-display text-[0.83rem] font-bold leading-tight transition ${active === i ? "text-white" : "text-slate-400 group-hover:text-white"}`}>
+                    <span className={`font-display text-[0.83rem] font-bold leading-tight transition ${active === i ? "text-head" : "text-white group-hover:text-head"}`}>
                       {s.title}
                     </span>
                   </button>
@@ -101,23 +101,23 @@ export default function WorkflowSection() {
         <Reveal delay={0.15}>
           <div className="card-surface mt-10 grid gap-8 p-7 sm:p-9 lg:grid-cols-[1.1fr_1fr]" aria-live="polite" data-testid="workflow-detail-panel">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-sky">
+              <p className="font-body font-medium text-xs text-sky">
                 Stage {String(active + 1).padStart(2, "0")} / 05
               </p>
               <h3 className="mt-3 font-display text-2xl font-bold text-white">{STAGES[active].title}</h3>
-              <p className="mt-3 max-w-xl text-[0.95rem] leading-relaxed text-slate-300">{STAGES[active].desc}</p>
+              <p className="mt-3 max-w-xl text-[0.95rem] leading-relaxed text-soft">{STAGES[active].desc}</p>
               <div className="mt-6 h-1 w-full overflow-hidden rounded bg-white/10">
                 <div className="h-full bg-gradient-to-r from-cblue via-sky to-vio transition-all duration-500" style={{ width: `${((active + 1) / STAGES.length) * 100}%` }} />
               </div>
             </div>
             <div className="rounded-xl border border-sky-500/20 bg-ink p-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">Data at this stage</p>
+              <p className="font-body font-medium text-xs text-dim">Data at this stage</p>
               <div className="mono-row mt-3 space-y-1.5">
                 {STAGES[active].payload.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
               </div>
-              <p className="mt-4 text-[11px] text-slate-500">Illustrative output — not a client deployment.</p>
+              <p className="mt-4 text-[11px] text-dim">Illustrative output — not a client deployment.</p>
             </div>
           </div>
         </Reveal>

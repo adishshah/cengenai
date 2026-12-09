@@ -84,7 +84,7 @@ export default function AiAssistantDemo() {
 
   return (
     <div className="card-surface p-6 sm:p-8" data-testid="ai-assistant-demo">
-      <p className="text-sm text-slate-400">
+      <p className="text-sm text-soft">
         A fictional enquiry arrives. Watch how Cengen-style automation reads it,
         qualifies it and prepares the next action.
       </p>
@@ -96,7 +96,7 @@ export default function AiAssistantDemo() {
             type="button"
             data-testid={`ai-demo-scenario-${i + 1}`}
             onClick={() => setText(s)}
-            className="rounded-full border border-sky-500/25 px-4 py-1.5 font-body text-xs text-slate-300 transition hover:border-sky hover:text-white"
+            className="rounded-full border border-sky-500/25 px-4 py-1.5 font-body text-xs text-soft transition hover:border-sky hover:text-white"
           >
             Scenario {i + 1}
           </button>
@@ -113,7 +113,7 @@ export default function AiAssistantDemo() {
         value={text}
         maxLength={600}
         onChange={(e) => setText(e.target.value)}
-        className="mt-2 w-full rounded-lg border border-sky-500/25 bg-ink p-3.5 font-body text-sm text-slate-200 placeholder:text-slate-600 focus:border-sky"
+        className="mt-2 w-full rounded-lg border border-sky-500/25 bg-ink p-3.5 font-body text-sm text-soft placeholder:text-dim/70 focus:border-sky"
         placeholder="Type or paste an example enquiry…"
       />
       <button
@@ -146,7 +146,7 @@ const StageCard = ({ n, label, result }) => {
       <b>Extracted</b>: quantity {result.qty || "—"} · material {result.material || "—"} · email {result.email || "—"} · phone {result.phone || "—"} · urgency {result.urgent ? "high" : "normal"}
     </p>,
     <p className="mono-row"><b>Tier</b>: {result.tier} · score {result.score}/6</p>,
-    <p className="rounded-lg border border-sky-500/40 bg-navy/80 p-3 font-body text-sm text-slate-200">{result.reply}</p>,
+    <p className="rounded-lg border border-sky-500/40 bg-navy/80 p-3 font-body text-sm text-soft">{result.reply}</p>,
     <p className="mono-row">
       <b>{result.record.id}</b> created · {result.record.fields.map(([k, v]) => `${k}: ${v}`).join(" · ")}
     </p>,
@@ -154,7 +154,7 @@ const StageCard = ({ n, label, result }) => {
   ];
   return (
     <div className="rounded-lg border border-sky-500/15 bg-elev/50 p-4" data-testid={`ai-demo-stage-${n}`}>
-      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-sky">
+      <p className="font-body font-medium text-xs text-sky">
         {String(n).padStart(2, "0")} · {label}
       </p>
       <div className="mt-2">{bodies[n - 1]}</div>
