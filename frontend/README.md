@@ -1,70 +1,73 @@
-# Getting Started with Create React App
+# Cengen AI — Pre-launch Implementation
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React (CRA + CRACO) + Tailwind + Framer Motion + Lenis, deployed on Cloudflare Pages.
 
-## Available Scripts
+## Contact & enquiry
 
-In the project directory, you can run:
+- Central config: `frontend/src/config.js` — `hello@cengenai.in`, WhatsApp `917041793183`.
+  `SITE_URL`, `BOOKING_URL`, `LINKEDIN_URL` stay empty until verified; empty values hide their UI.
+- Enquiry form posts to `POST /api/contact` (no mailto). Production endpoint:
+  Cloudflare Pages Function at `frontend/functions/api/contact.js`.
+  Preview mirror: FastAPI at `backend/contact.py`. No database anywhere — enquiries are
+  delivered to `hello@cengenai.in` by email (Resend) only.
 
-### `npm start`
+## Environment variables (Cloudflare Pages → Settings → Environment variables)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+| Variable | Value | Notes |
+|---|---|---|
+| `RESEND_API_KEY` | `re_…` | Resend dashboard → API Keys |
+| `CONTACT_TO_EMAIL` | `hello@cengenai.in` | |
+| `CONTACT_FROM_EMAIL` | `enquiries@cengenai.com` | must be on a domain verified with Resend |
+| `TURNSTILE_SECRET_KEY` | `0x…` | optional; Turnstile activates when set |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Add `REACT_APP_TURNSTILE_SITE_KEY` to the **build** environment (and `REACT_APP_BACKEND_URL`
+is only used by the preview; production posts to same-origin `/api/contact`).
 
-### `npm test`
+For local Wrangler testing: `cp frontend/.dev.vars.example frontend/.dev.vars`, edit values.
+`.dev.vars` is git-ignored.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Resend setup
 
-### `npm run build`
+1. Sign up at resend.com → **Domains → Add Domain** → `cengenai.com`.
+2. Add the DNS records Resend shows (SPF: TXT `send` subdomain; DKIM: TXT `resend._domainkey`;
+   DMARC: TXT `_dmarc`; optional MX for `send.cengenai.com`). Wait for status **Verified**.
+3. **API Keys → Create API Key** → `re_…` → set as `RESEND_API_KEY` in Cloudflare.
+4. Set `CONTACT_FROM_EMAIL` to any address on the verified domain, e.g.
+   `enquiries@cengenai.com` (it does not need to be a real mailbox; replies go to the
+   visitor's own email address in the form data).
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Cloudflare Turnstile setup
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. dash.cloudflare.com → **Turnstile → Add site** → hostname `cengenai.com` (+ preview domain if desired).
+2. Copy the **Site Key** → Cloudflare Pages build env var `REACT_APP_TURNSTILE_SITE_KEY`.
+3. Copy the **Secret Key** → Pages env var `TURNSTILE_SECRET_KEY` (and `frontend/.dev.vars` locally).
+4. Leave both unset to run with honeypot + server-side validation only.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Deployment (Cloudflare Pages)
 
-### `npm run eject`
+- Pages project root: `frontend/`
+- Build command: `yarn build`
+- Build output directory: `build`
+- Functions: auto-detected from `frontend/functions/` (serves `POST /api/contact`)
+- `public/_headers` ships the CSP/security headers. CSP already allows Turnstile
+  (`challenges.cloudflare.com` in `script-src`, `frame-src`, `connect-src`).
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Local function test:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+cd frontend
+npx wrangler pages dev build --compatibility-date=2024-01-01
+# then: curl -X POST http://127.0.0.1:8788/api/contact -H 'Content-Type: application/json' -d '{"name":"A B","email":"a@b.co","company":"C","service":"AI Agents","message":"Tell us more please","contact_method":"email","consent":true}'
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## SEO / brand assets
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- `public/favicon.svg` (official mark), `public/assets/brand/apple-touch-icon.png`,
+  `public/og.png` (1200×630, built from the official logo).
+- Canonical/`og:url`/sitemap stay unset until `cengenai.com` is connected — then set
+  `SITE_URL` in `frontend/src/config.js` and update `public/sitemap.xml` + `index.html`.
 
-## Learn More
+## Security
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+See `SECURITY.md` (repo root). Secrets never enter the React bundle; only
+`REACT_APP_*` build vars do, and only the Turnstile **site** key belongs there.
