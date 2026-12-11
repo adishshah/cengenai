@@ -38,14 +38,17 @@ export default function Footer({ onReplayIntro }) {
             <ul className="mt-4 space-y-2.5">
               {NAV.map(([label, id]) => (
                 <li key={id}>
-                  <button
-                    type="button"
+                  <a
+                    href={`#${id}`}
                     data-testid={`footer-link-${id}`}
-                    onClick={() => scrollToId(id)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToId(id);
+                    }}
                     className="text-sm text-soft transition hover:text-white"
                   >
                     {label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>

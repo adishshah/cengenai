@@ -1,9 +1,9 @@
 /* Central configuration — verified business details.
    An empty string hides the matching button/section entirely.
-   SITE_URL stays empty until cengenai.com is connected and verified;
-   canonical/og:url/sitemap stay unset until then. */
+   SITE_URL is the canonical production origin (no trailing slash). Keep it in
+   sync with the canonical, og:url and JSON-LD URLs in public/index.html. */
 export const CONFIG = {
-  SITE_URL: "",                 // set once https://cengenai.com is live and verified
+  SITE_URL: "https://cengenai.in",
   BUSINESS_EMAIL: "hello@cengenai.in",
   WHATSAPP_NUMBER: "917041793183",
   BOOKING_URL: "",              // empty hides the booking button

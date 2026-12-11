@@ -56,15 +56,18 @@ export default function Navbar({ ready }) {
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
           {LINKS.map((l) => (
-            <button
+            <a
               key={l.id}
-              type="button"
+              href={`#${l.id}`}
               data-testid={`nav-link-${l.id}`}
-              onClick={() => go(l.id)}
+              onClick={(e) => {
+                e.preventDefault();
+                go(l.id);
+              }}
               className="font-body text-[0.86rem] font-medium text-soft transition hover:text-white"
             >
               {l.label}
-            </button>
+            </a>
           ))}
           {CONTACT_AVAILABLE && (
             <button
@@ -110,15 +113,18 @@ export default function Navbar({ ready }) {
           >
             <div className="flex flex-col gap-1 px-5 py-4">
               {LINKS.map((l) => (
-                <button
+                <a
                   key={l.id}
-                  type="button"
+                  href={`#${l.id}`}
                   data-testid={`nav-link-mobile-${l.id}`}
-                  onClick={() => go(l.id)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    go(l.id);
+                  }}
                   className="rounded-md px-3 py-2.5 text-left font-body text-[0.95rem] text-soft transition hover:bg-white/5 hover:text-white"
                 >
                   {l.label}
-                </button>
+                </a>
               ))}
               {CONTACT_AVAILABLE && (
                 <button

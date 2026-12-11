@@ -96,7 +96,7 @@ export default function HeroSection({ ready }) {
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
         <div>
           <motion.p {...anim(0.05)} className="lbl" data-testid="hero-eyebrow">
-            AI Engineering · Business Automation · ERP Systems
+            AI Agents · Business Automation · ERPNext — Surat, India
           </motion.p>
           <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[4.2rem]">
             <KineticLines
@@ -107,10 +107,12 @@ export default function HeroSection({ ready }) {
                 <span key="c" className="text-sky">Not harder.</span>,
               ]}
             />
+            <span className="sr-only"> Cengen AI, an AI automation and ERPNext company in Surat, India</span>
           </h1>
           <motion.p {...anim(0.5)} className="mt-7 max-w-[36em] text-base leading-relaxed text-soft sm:text-lg" data-testid="hero-supporting-copy">
-            Practical AI agents, intelligent automation and business software that
-            eliminate operational friction and help businesses move faster.
+            Practical AI agents, business process automation, ERPNext systems and
+            custom business software that eliminate operational friction and help
+            businesses move faster.
           </motion.p>
           <motion.div {...anim(0.62)} className="mt-9 flex flex-wrap gap-4">
             <button

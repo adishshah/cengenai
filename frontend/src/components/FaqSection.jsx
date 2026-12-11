@@ -5,6 +5,7 @@ import { Reveal } from "@/lib/motion";
 const FAQS = [
   ["Do I need to know exactly what to build?", "No. Many projects start with a problem, like slow follow-ups on enquiries. We map the process first and propose options — including simpler ones that don't need AI at all."],
   ["Can you work with our existing software?", "Usually, yes — through APIs, exports or lightweight integrations. We confirm feasibility during discovery before promising anything."],
+  ["Do you build AI chatbots and AI voice calling agents?", "Yes. We build website chatbots and AI voice calling agents for customer support and business outreach, connected to your data, with human handoff wherever it is needed."],
   ["Do you implement ERPNext?", "Yes: discovery, implementation, configuration, custom Frappe apps, data migration, training and ongoing support."],
   ["How long does a project take?", "It depends on scope. After discovery we give a staged timeline. Small prototypes can be quick; full ERP rollouts take longer and run in phases."],
   ["Can AI actions require human approval?", "Yes. We design approval steps for customer-facing or high-impact actions, and keep logs of what the system did."],

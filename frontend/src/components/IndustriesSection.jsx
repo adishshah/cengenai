@@ -5,6 +5,8 @@ const INDUSTRIES = [
     id: "manufacturing",
     name: "Manufacturing & Engineering",
     img: "/assets/ind-manufacturing.jpg",
+    w: 302,
+    h: 450,
     problem: "Job status and material shortages live in chats and spreadsheets.",
     solution: "Production orders, stock and approvals in one ERPNext record, with alerts when a job is at risk.",
   },
@@ -12,6 +14,8 @@ const INDUSTRIES = [
     id: "textiles",
     name: "Textiles & Apparel",
     img: "/assets/ind-textiles.jpg",
+    w: 765,
+    h: 432,
     problem: "Order variants, dye lots and sample approvals are hard to track across buyers.",
     solution: "Structured order and approval workflows, with automatic status updates to buyers.",
   },
@@ -19,6 +23,8 @@ const INDUSTRIES = [
     id: "chemicals",
     name: "Chemicals",
     img: "/assets/ind-chemicals.jpg",
+    w: 762,
+    h: 430,
     problem: "Batch records and compliance paperwork are compiled by hand.",
     solution: "Digitised batch and document workflows with review steps and full traceability.",
   },
@@ -26,6 +32,8 @@ const INDUSTRIES = [
     id: "wholesale",
     name: "Wholesale & Distribution",
     img: "/assets/ind-wholesale.jpg",
+    w: 340,
+    h: 447,
     problem: "Quotes, stock and payment follow-ups are reconciled late.",
     solution: "Connected sales, inventory and receivables, with live margin and outstanding reports.",
   },
@@ -33,6 +41,8 @@ const INDUSTRIES = [
     id: "realestate",
     name: "Real Estate",
     img: "/assets/ind-realestate.jpg",
+    w: 676,
+    h: 447,
     problem: "Site-visit enquiries are followed up inconsistently across brokers and channels.",
     solution: "Instant qualification, CRM capture and scheduled site-visit follow-ups.",
   },
@@ -40,6 +50,8 @@ const INDUSTRIES = [
     id: "education",
     name: "Education",
     img: "/assets/ind-education.jpg",
+    w: 673,
+    h: 446,
     problem: "Admission enquiries and fee follow-ups pile up during peak season.",
     solution: "An enquiry assistant plus automated reminders and a clear staff view of every applicant.",
   },
@@ -65,7 +77,7 @@ export default function IndustriesSection() {
             <Reveal key={ind.id} delay={0.05 * (i % 3)}>
               <article className="card-surface flex h-full flex-col overflow-hidden !p-0" data-testid={`industry-card-${ind.id}`}>
                 <div className="duotone h-48 rounded-none border-0 border-b border-sky-500/10">
-                  <img src={ind.img} alt={`${ind.name} — illustrative industry context`} loading="lazy" />
+                  <img src={ind.img} alt={`${ind.name} — illustrative industry context`} width={ind.w} height={ind.h} loading="lazy" decoding="async" />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="font-display text-lg font-bold text-cblue">{ind.name}</h3>
