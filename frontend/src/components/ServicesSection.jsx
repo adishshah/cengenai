@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ArrowUpRight, Ear, Brain, Zap, RefreshCw } from "lucide-react";
 import { Reveal, scrollToId } from "@/lib/motion";
 
@@ -105,6 +106,7 @@ const SERVICES = [
     apply: "Faster responses, less repetitive service work, and a team that spends time on judgement instead of repetition.",
     viz: <AgentLoopViz />,
     cta: ["Try the enquiry demo", "demos"],
+    more: [["AI agents", "/ai-agents/"], ["AI chatbots", "/ai-chatbots/"], ["AI voice agents", "/ai-voice-agents/"]],
   },
   {
     n: "02",
@@ -115,6 +117,7 @@ const SERVICES = [
     apply: "Fewer manual handoffs, fewer duplicate entries, and processes that keep moving after office hours.",
     viz: <AutomationViz />,
     cta: ["See the connected workflow", "workflow"],
+    more: [["Business process automation", "/business-process-automation/"], ["AI automation", "/ai-automation/"]],
   },
   {
     n: "03",
@@ -125,6 +128,7 @@ const SERVICES = [
     apply: "Connected operational records, process control, and reporting people actually trust.",
     viz: <ErpNextViz />,
     cta: ["Try the operations demo", "demos"],
+    more: [["ERPNext implementation", "/erpnext-implementation/"]],
   },
   {
     n: "04",
@@ -135,6 +139,7 @@ const SERVICES = [
     apply: "A tool shaped to your workflow, not the other way round.",
     viz: <SoftwareViz />,
     cta: ["Discuss a project", "contact"],
+    more: [["Custom business software", "/custom-business-software/"]],
   },
 ];
 
@@ -187,6 +192,14 @@ export default function ServicesSection() {
                   >
                     {s.cta[0]} <ArrowUpRight size={15} strokeWidth={2.4} />
                   </button>
+                  <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-soft">
+                    <span className="text-dim">Learn more:</span>
+                    {s.more.map(([label, to]) => (
+                      <Link key={to} to={to} className="font-medium text-head underline decoration-sky/40 underline-offset-4 transition hover:text-white hover:decoration-white">
+                        {label}
+                      </Link>
+                    ))}
+                  </p>
                 </div>
                 <div className="rounded-xl border border-sky-500/15 bg-ink/70 p-5">{s.viz}</div>
               </article>

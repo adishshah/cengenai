@@ -64,7 +64,10 @@
   "scripts": {
     "start": "craco start",
     "build": "craco build",
-    "test": "craco test"
+    "test": "craco test",
+    "postbuild": "node scripts/prerender.js",
+    "seo:sitemap": "node scripts/prerender.js --sitemap-only",
+    "seo:check": "node scripts/validate-seo.js"
   },
   "browserslist": {
     "production": [

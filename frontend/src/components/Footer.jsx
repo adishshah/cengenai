@@ -1,4 +1,6 @@
+import { Link, useNavigate } from "react-router-dom";
 import { Wordmark } from "@/components/brand/CMark";
+import { PAGES } from "@/seo/pages";
 import { scrollToId } from "@/lib/motion";
 import { CONFIG, LINKS, CONTACT_AVAILABLE } from "@/config";
 
@@ -13,24 +15,33 @@ const NAV = [
 
 export default function Footer({ onReplayIntro }) {
   const year = new Date().getFullYear();
+  const navigate = useNavigate();
+  // On the homepage scroll to the section; on inner pages go to it on the homepage.
+  const goSection = (e, id) => {
+    e.preventDefault();
+    if (document.getElementById(id)) scrollToId(id);
+    else navigate({ pathname: "/", hash: `#${id}` });
+  };
   return (
     <footer className="relative border-t border-sky-500/10 bg-ink" data-testid="site-footer">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
-        <div className="grid gap-12 md:grid-cols-[1.6fr_1fr_1fr]">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Wordmark markSize={30} />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-soft">
               Practical AI systems, business automation and connected software —
               engineered in {CONFIG.LOCATION}.
             </p>
-            <button
-              type="button"
-              onClick={onReplayIntro}
-              data-testid="replay-cinematic-intro-button"
-              className="mt-6 rounded-md border border-sky-500/30 px-4 py-2 font-body font-medium text-xs text-sky transition hover:border-sky hover:text-white"
-            >
-              Replay intro
-            </button>
+            {onReplayIntro && (
+              <button
+                type="button"
+                onClick={onReplayIntro}
+                data-testid="replay-cinematic-intro-button"
+                className="mt-6 rounded-md border border-sky-500/30 px-4 py-2 font-body font-medium text-xs text-sky transition hover:border-sky hover:text-white"
+              >
+                Replay intro
+              </button>
+            )}
           </div>
 
           <nav aria-label="Footer">
@@ -39,16 +50,26 @@ export default function Footer({ onReplayIntro }) {
               {NAV.map(([label, id]) => (
                 <li key={id}>
                   <a
-                    href={`#${id}`}
+                    href={`/#${id}`}
                     data-testid={`footer-link-${id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      scrollToId(id);
-                    }}
+                    onClick={(e) => goSection(e, id)}
                     className="text-sm text-soft transition hover:text-white"
                   >
                     {label}
                   </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Services">
+            <h2 className="font-display text-sm font-bold text-head">Services</h2>
+            <ul className="mt-4 space-y-2.5">
+              {PAGES.map((p) => (
+                <li key={p.slug}>
+                  <Link to={p.path} className="text-sm text-soft transition hover:text-white">
+                    {p.navLabel}
+                  </Link>
                 </li>
               ))}
             </ul>
