@@ -106,8 +106,7 @@ export default function Footer({ onReplayIntro }) {
         </div>
 
         <p className="mt-10 text-[11px] text-dim">
-          © {year} Cengen AI. Demonstrations and scenarios are illustrative;
-          contact details are placeholders until launch.
+          © {year} Cengen AI. Demonstrations and scenarios are illustrative.
         </p>
       </div>
     </footer>

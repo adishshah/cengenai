@@ -92,9 +92,6 @@ export default function ContactSection() {
               </a>
             ))}
           </div>
-          <p className="mt-6 max-w-md font-body font-medium text-xs text-dim" data-testid="contact-placeholder-note">
-            Pre-launch note: contact details above are placeholders — replace in config before launch
-          </p>
         </Reveal>
 
         {LINKS.email && (
