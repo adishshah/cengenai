@@ -13,7 +13,7 @@ export default function DemosSection() {
   const [tab, setTab] = useState(0);
 
   return (
-    <section className="relative py-24 sm:py-28" id="demos">
+    <section className="relative overflow-x-clip py-24 sm:py-28" id="demos">
       <div className="glow-orb left-[4%] top-[20%] h-[380px] w-[380px] bg-cblue/15" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>

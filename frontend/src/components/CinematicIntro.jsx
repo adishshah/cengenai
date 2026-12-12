@@ -5,6 +5,9 @@ import { CMark } from "@/components/brand/CMark";
    neural brain, then hands over to the Cengen AI identity.
    Canvas 2D engine — no WebGL dependency, DPR-clamped, single rAF loop. */
 
+/* Choreography timeline. Every stage below is authored in these "timeline"
+   milliseconds; the real clock is mapped onto it by timelineAt() so the whole
+   sequence plays in REAL_TOTAL ms without touching the drawing code. */
 const T = {
   VOID_END: 1100,
   EMERGE_END: 2600,
@@ -14,6 +17,36 @@ const T = {
   REVEAL_END: 9600,
   TOTAL: 10200,
 };
+
+/* [real ms, timeline ms] — the empty opening and the idle "alive" stretch are
+   compressed hardest; the C build-up, brain morph and brand reveal keep the
+   most screen time. */
+const REAL_TOTAL = 2100;
+const KEYFRAMES = [
+  [0, 0],
+  [150, T.VOID_END],
+  [650, T.EMERGE_END],
+  [1000, T.ACTIVATE_END],
+  [1450, T.TRANSFORM_END],
+  [1650, T.TOTAL - 1900], // brand reveal appears
+  [REAL_TOTAL, T.TOTAL],
+];
+const timelineAt = (real) => {
+  if (real <= 0) return 0;
+  for (let i = 1; i < KEYFRAMES.length; i++) {
+    const [r1, t1] = KEYFRAMES[i];
+    if (real <= r1) {
+      const [r0, t0] = KEYFRAMES[i - 1];
+      return t0 + ((real - r0) / (r1 - r0)) * (t1 - t0);
+    }
+  }
+  return T.TOTAL;
+};
+
+const FADE_MS = 320; // overlay fade-out after finish(); matches duration-300
+/* Hard safety net: dismiss even if requestAnimationFrame never runs
+   (background tab, throttled or headless renderer) or drawing throws. */
+const FAILSAFE_MS = REAL_TOTAL + 1200;
 
 const MAX_PULSES = 26;
 const EASE = (t) => (t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3));
@@ -88,10 +121,16 @@ export default function CinematicIntro({ onDone }) {
     if (doneRef.current) return;
     doneRef.current = true;
     setPhase(1);
-    leaveTimerRef.current = window.setTimeout(() => onDoneRef.current?.(), 480);
+    leaveTimerRef.current = window.setTimeout(() => onDoneRef.current?.(), FADE_MS);
   }, []);
 
   useEffect(() => () => clearTimeout(leaveTimerRef.current), []);
+
+  // Timer-based fail-safe, independent of the canvas loop.
+  useEffect(() => {
+    const t = window.setTimeout(finish, FAILSAFE_MS);
+    return () => clearTimeout(t);
+  }, [finish]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -111,13 +150,14 @@ export default function CinematicIntro({ onDone }) {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
       setShowReveal(true);
-      const t = setTimeout(finish, 1600);
+      const t = setTimeout(finish, 900);
       return () => clearTimeout(t);
     }
 
     const ctx = canvas.getContext("2d");
     if (!ctx) {
-      const t = setTimeout(finish, 1600);
+      setShowReveal(true);
+      const t = setTimeout(finish, 900);
       return () => clearTimeout(t);
     }
 
@@ -190,14 +230,19 @@ export default function CinematicIntro({ onDone }) {
     const randomEdge = () => brain.edges[Math.floor(Math.random() * brain.edges.length)];
 
     const frame = (now) => {
+      const real = now - start;
+      if (real >= REAL_TOTAL) {
+        if (progressRef.current) progressRef.current.style.width = "100%";
+        finish();
+        return; // stop the loop — nothing left to draw
+      }
       raf = requestAnimationFrame(frame);
-      if (document.hidden) return;
-      const t = now - start;
-      if (t - last < 8) return; // cap ~120fps
-      last = t;
+      if (real - last < 8) return; // cap ~120fps
+      last = real;
+      const t = timelineAt(real);
 
       if (progressRef.current) {
-        progressRef.current.style.width = `${Math.min(1, t / T.TOTAL) * 100}%`;
+        progressRef.current.style.width = `${(real / REAL_TOTAL) * 100}%`;
       }
 
       const cx = W * 0.5;
@@ -319,7 +364,8 @@ export default function CinematicIntro({ onDone }) {
       /* travelling pulses — only once the brain network is visible */
       if (brainAlpha > 0 && t < T.REVEAL_END && brain.edges.length) {
         if (pulses.length < MAX_PULSES && Math.random() < 0.35) {
-          pulses.push({ edge: randomEdge(), t: 0, speed: 0.006 + Math.random() * 0.008 });
+          // per-frame speed, scaled up to suit the compressed timeline
+          pulses.push({ edge: randomEdge(), t: 0, speed: 0.02 + Math.random() * 0.025 });
         }
         ctx.fillStyle = "rgba(125,214,252,0.95)";
         for (let i = pulses.length - 1; i >= 0; i--) {
@@ -340,8 +386,6 @@ export default function CinematicIntro({ onDone }) {
         }
         ctx.globalAlpha = 1;
       }
-
-      if (t >= T.TOTAL) finish();
     };
 
     raf = requestAnimationFrame(frame);
@@ -355,15 +399,15 @@ export default function CinematicIntro({ onDone }) {
 
   return (
     <div
-      className={`intro-root transition-opacity duration-500 ${leaving ? "opacity-0" : "opacity-100"}`}
+      className={`intro-root transition-opacity duration-300 ${leaving ? "opacity-0 pointer-events-none" : "opacity-100"}`}
       aria-label="Cengen AI brand introduction"
-      role="dialog"
-      aria-modal="true"
+      role="region"
     >
       <canvas ref={canvasRef} className="absolute inset-0" aria-hidden="true" />
       <button
         type="button"
         onClick={finish}
+        aria-label="Skip intro and go to the website"
         data-testid="skip-cinematic-intro-button"
         className="intro-skip rounded-md border border-white/25 bg-navy/60 px-4 py-2 font-body text-xs font-semibold text-white/90 backdrop-blur transition hover:border-white hover:text-white"
       >

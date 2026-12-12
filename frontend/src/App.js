@@ -25,6 +25,8 @@ const reduceMotion = () =>
 
 function App() {
   const [introDone, setIntroDone] = useState(() => {
+    // Reduced-motion visitors skip the intro entirely.
+    if (reduceMotion()) return true;
     try {
       return sessionStorage.getItem(INTRO_SEEN_KEY) === "1";
     } catch {
@@ -32,11 +34,16 @@ function App() {
     }
   });
   const lenisRef = useRef(null);
+  const introDoneRef = useRef(introDone);
+  introDoneRef.current = introDone;
 
   useEffect(() => {
     if (reduceMotion()) return undefined;
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    lenisRef.current = lenis;
     window.__lenis = lenis;
+    // Created while the intro is still showing: start paused.
+    if (!introDoneRef.current) lenis.stop();
     let raf = 0;
     const loop = (t) => {
       lenis.raf(t);
@@ -46,19 +53,21 @@ function App() {
     return () => {
       cancelAnimationFrame(raf);
       lenis.destroy();
+      lenisRef.current = null;
       window.__lenis = null;
     };
   }, []);
 
+  // Lock scrolling only while the intro is on screen; always unlock on exit.
   useEffect(() => {
-    const lenis = lenisRef.current || window.__lenis;
-    if (!introDone) {
-      document.documentElement.style.overflow = "hidden";
-      if (lenis) lenis.stop();
-    } else {
-      document.documentElement.style.overflow = "";
-      if (lenis) lenis.start();
-    }
+    if (introDone) return undefined;
+    const root = document.documentElement;
+    root.style.overflow = "hidden";
+    lenisRef.current?.stop();
+    return () => {
+      root.style.overflow = "";
+      lenisRef.current?.start();
+    };
   }, [introDone]);
 
   const handleIntroDone = () => {
@@ -76,7 +85,8 @@ function App() {
     } catch {
       /* noop */
     }
-    window.scrollTo(0, 0);
+    if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true });
+    else window.scrollTo(0, 0);
     setIntroDone(false);
   };
 
